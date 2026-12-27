@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- UniCard Pro – Computer Graphics (410448) – demos/face-lab.html
+     مختبر التعرّف على الوجه بدون سيرفر: تسجيل (جمع + تدريب + اختبار) ثم تحقق مباشر مقابل القالب -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+    <link rel="stylesheet" href="../face-recognition/face.css">
+    <title>مختبر التعرّف على الوجه · UniCard Pro</title>
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="index.html">كل العروض</a><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>مختبر التعرّف على الوجه</h1>
+    <p class="demo-lead">المرحلة 1: جمع 5 عينات من الكاميرا مع فحص الجودة والمعالجة (قص + رمادي + Histogram equalization). المرحلة 2: التدريب (متوسط البصمات) والاختبار (Leave-one-out). المرحلة 3: التحقق المباشر – نقيس المسافة الإقليدية بين وجهك الآن والقالب.</p>
+    <div class="demo-concepts"><span>TinyFaceDetector</span><span>68 Landmarks</span><span>128-D descriptor</span><span>Euclidean distance</span><span>Centroid template</span><span>Leave-one-out</span><span>Threshold 0.5</span></div>
+    <div class="up-panel"><div class="up-panel__body"><div id="enroll"></div></div></div>
+    <div class="up-panel mt-3" id="verify-box" hidden><div class="up-panel__body">
+        <h2 class="h5">المرحلة 3: التحقق المباشر</h2>
+        <p class="demo-note">القالب محفوظ في الذاكرة فقط (لا شيء يُرسل للسيرفر في هذه الصفحة).</p>
+        <div style="max-width:560px"><div id="verify"></div></div>
+        <pre class="matrix mt-3" id="vec"></pre>
+    </div></div>
+</main>
+<script src="../libs/face-api.js"></script>
+<script src="../face-recognition/face-engine.js"></script>
+<script src="../face-recognition/enroll.js"></script>
+<script src="../face-recognition/identify.js"></script>
+<script>
+const models = '../face-recognition/models';
+const R = { no_face: 'لا يوجد وجه', many_faces: 'أكثر من وجه', low_confidence: 'الوجه غير واضح', too_far: 'اقترب', not_centered: 'في المنتصف', too_dark: 'الإضاءة ضعيفة', too_bright: 'الإضاءة قوية' };
+let template = null;
+const enroller = UCFaceEnroll.mount(document.getElementById('enroll'), {
+    modelsUrl: models, samples: 5, labels: { reasons: R, save: 'استخدم القالب للتحقق', start: 'تشغيل الكاميرا' },
+    onSave: async (descriptor, samples, stats) => {
+        template = descriptor;
+        document.getElementById('vec').textContent = 'template[0..7] = [' + descriptor.slice(0, 8).join(', ') + ', …]  (128 قيمة)\n'
+            + 'accuracy = ' + stats.accuracy + '%   mean distance = ' + stats.meanDistance;
+        document.getElementById('verify-box').hidden = false;
+        UCFaceIdentify.mount(document.getElementById('verify'), {
+            modelsUrl: models, labels: { reasons: R, start: 'ابدأ التحقق', matched: 'نفس الشخص', unknown: 'شخص مختلف' },
+            // المقارنة محلياً بدل السيرفر
+            onDescriptor: async (d) => { const dist = UCFace.distance(d, template); return { matched: dist <= UCFace.THRESHOLD, distance: +dist.toFixed(3), full_name: 'distance ' + dist.toFixed(3) }; },
+        });
+    },
+});
+</script>
+</body>
+</html>

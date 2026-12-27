@@ -1,0 +1,28 @@
+{
+  // UniCard Pro – افتح هذا الملف في VS Code: المشروع يظهر مرتباً حسب المواد الثلاث
+  "folders": [
+    { "path": "Web-Programming-410432",      "name": "1 · برمجة الويب 410432 (الموقع)" },
+    { "path": "Database-Programming-410426", "name": "2 · قواعد البيانات 410426 (SQL Server)" },
+    { "path": "Computer-Graphics-410448",    "name": "3 · الرسم بالحاسوب 410448" },
+    { "path": ".",                           "name": "0 · المشروع (طريقة التشغيل)" }
+  ],
+  "settings": {
+    "files.encoding": "utf8",
+    "files.associations": { "*.sql": "sql" },
+    "files.exclude": {
+      "Web-Programming-410432": true, "Database-Programming-410426": true, "Computer-Graphics-410448": true,
+      "_dev": true, "**/libs/face-api.js": false
+    },
+    "search.exclude": { "**/vendor/**": true, "**/libs/**": true, "**/models/**": true },
+    "mssql.connections": [
+      {
+        "profileName": "UniCard Pro – unicardpro_db",
+        "server": "localhost\\SQLEXPRESS01",
+        "database": "unicardpro_db",
+        "authenticationType": "Integrated",
+        "trustServerCertificate": true
+      }
+    ]
+  },
+  "extensions": { "recommendations": ["ms-mssql.mssql", "bmewburn.vscode-intelephense-client"] }
+}

@@ -1,0 +1,56 @@
+/* =====================================================================
+   UniCard Pro – Computer Graphics (410448)
+   face-recognition/face.css – تنسيق واجهة الكاميرا والتعرّف على الوجه
+   ===================================================================== */
+
+.ucf__steps { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.ucf__steps span { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .8rem .35rem .4rem; border-radius: 999px; background: #edf1ee; color: #7c8a81; font-size: .82rem; font-weight: 600; }
+.ucf__steps b { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: #fff; font-size: .75rem; }
+.ucf__steps .is-active { background: #17291f; color: #fff; }
+.ucf__steps .is-active b { background: #eb9a2c; color: #17291f; }
+.ucf__steps .is-done { background: #e3eee6; color: #285039; }
+
+.ucf__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); gap: 1.25rem; }
+@media (max-width: 900px) { .ucf__grid { grid-template-columns: 1fr; } }
+
+/* منطقة الفيديو: الفيديو معكوس أفقياً (مثل المرآة) والـ Canvas فوقه بنفس الانعكاس */
+.ucf__stage { position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #264a37, #0f1c15); }
+.ucf__video, .ucf__overlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.ucf__video { opacity: 0; transition: opacity .3s; }
+.ucf.is-live .ucf__video { opacity: 1; }
+.ucf__placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1.5rem; text-align: center; color: #c8dccf; }
+.ucf__placeholder > i { font-size: 3rem; color: #eb9a2c; }
+.ucf__placeholder p { max-width: 36ch; margin: 0; font-size: .92rem; }
+
+.ucf__status { position: absolute; inset-inline: 12px; bottom: 12px; padding: .5rem .85rem; border-radius: 10px; background: rgba(15, 28, 21, .78); color: #fff; font-size: .85rem; font-weight: 600; text-align: center; backdrop-filter: blur(6px); }
+.ucf__status:empty { display: none; }
+.ucf__status.is-ok { color: #a7f3c4; }
+.ucf__status.is-warn { color: #f6c77d; }
+.ucf__status.is-error { color: #ffb4a6; }
+
+/* خط المسح المتحرك أثناء البحث عن وجه */
+.ucf__scan { position: absolute; inset-inline: 0; height: 2px; top: 0; background: linear-gradient(90deg, transparent, #eb9a2c, transparent); opacity: 0; }
+.ucf.is-scanning .ucf__scan { opacity: .9; animation: ucf-scan 2.4s ease-in-out infinite; }
+@keyframes ucf-scan { 0%, 100% { top: 8%; } 50% { top: 92%; } }
+@media (prefers-reduced-motion: reduce) { .ucf.is-scanning .ucf__scan { animation: none; opacity: 0; } }
+
+.ucf__count { font-size: .95rem; color: #4b5a51; margin-bottom: .5rem; }
+.ucf__count strong { font-size: 2rem; color: #16221b; }
+.ucf__thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; min-height: 64px; }
+.ucf__thumb { width: 100%; aspect-ratio: 1; border-radius: 12px; border: 2px solid #e3eee6; transform: scaleX(-1); animation: ucf-pop .3s ease-out; }
+@keyframes ucf-pop { from { transform: scaleX(-1) scale(.6); opacity: 0; } }
+
+.ucf__result { margin-top: 1.25rem; padding: 1.1rem; border-radius: 14px; background: #f1f6f2; border: 1px solid #dfe6e1; }
+.ucf__result h4 { font-size: .98rem; display: flex; gap: .5rem; align-items: center; }
+.ucf__result dl { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .75rem 0; }
+.ucf__result dl div { background: #fff; border-radius: 10px; padding: .55rem .7rem; }
+.ucf__result dt { font-size: .72rem; color: #7c8a81; font-weight: 500; }
+.ucf__result dd { margin: 0; font-size: 1.15rem; font-weight: 700; color: #16221b; }
+
+/* أعمدة مسافات الاختبار + خط العتبة */
+.ucf__bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 70px; padding: 4px; background: #fff; border-radius: 10px; }
+.ucf__bars span { flex: 1; height: var(--h); border-radius: 6px 6px 2px 2px; background: #4a8263; }
+.ucf__bars span.bad { background: #b23a2b; }
+.ucf__bars i { position: absolute; inset-inline: 4px; bottom: calc(4px + var(--t) * .62); border-top: 2px dashed #eb9a2c; }
+
+.ucf--identify .ucf__stage { aspect-ratio: 4 / 3; }

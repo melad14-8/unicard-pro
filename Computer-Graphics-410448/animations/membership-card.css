@@ -1,0 +1,50 @@
+/* =====================================================================
+   UniCard Pro – Computer Graphics (410448)
+   animations/membership-card.css – تنسيق البطاقة وقلبها ثلاثي الأبعاد
+   ---------------------------------------------------------------------
+   القلب يعتمد على CSS 3D transforms:
+     - perspective: يعطي إحساس العمق
+     - transform-style: preserve-3d: الوجهان في فضاء ثلاثي الأبعاد
+     - backface-visibility: hidden: لا نرى ظهر الوجه عندما يدور
+     - الوجه الخلفي مدوّر مسبقاً 180° حول المحور Y
+   ===================================================================== */
+
+.uc-card {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 856 / 540;
+    perspective: 1400px;
+    cursor: pointer;
+    transition: transform .25s ease-out;
+    border-radius: 6.3% / 10%;
+    outline: none;
+}
+.uc-card:focus-visible { box-shadow: 0 0 0 4px rgba(235, 154, 44, .55); }
+
+.uc-card__inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+.uc-card__face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6.3% / 10%;
+    box-shadow: 0 30px 60px -25px rgba(10, 22, 15, .55), 0 8px 18px -8px rgba(10, 22, 15, .35);
+    overflow: hidden;
+}
+.uc-card__face--back { transform: rotateY(180deg); }
+
+.uc-card__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
+}
+
+/* بطاقة صغيرة (معاينة في الجداول أو عند صاحب المتجر) */
+.uc-card--mini { max-width: 300px; cursor: default; }

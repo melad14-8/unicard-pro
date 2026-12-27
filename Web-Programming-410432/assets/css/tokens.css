@@ -1,0 +1,102 @@
+/* =====================================================================
+   UniCard Pro – tokens.css
+   نظام التصميم (Design Tokens): كل الألوان والمسافات والخطوط في مكان واحد.
+   أي تغيير هنا ينعكس على كل الموقع (مبدأ Consistency من مبادئ Nielsen).
+
+   الهوية البصرية:
+     - زيتوني غامق (Olive)   → اللون الأساسي: الثقة، فلسطين، الطبيعة
+     - زعفراني (Saffron)     → لون الخصومات والأزرار المهمة: الدفء والانتباه
+     - رمادي مخضر فاتح       → الخلفيات
+   ===================================================================== */
+
+:root {
+    /* ---------- الألوان الأساسية ---------- */
+    --up-olive-950: #0f1c15;
+    --up-olive-900: #17291f;     /* الشريط الجانبي، البطاقة */
+    --up-olive-800: #1f3a2c;
+    --up-olive-700: #285039;     /* اللون الأساسي للأزرار */
+    --up-olive-600: #336548;
+    --up-olive-500: #4a8263;
+    --up-olive-300: #9cc2a9;
+    --up-olive-100: #e3eee6;
+    --up-olive-50:  #f1f6f2;
+
+    --up-saffron-700: #a8620a;
+    --up-saffron-600: #c97a12;
+    --up-saffron-500: #eb9a2c;   /* الخصومات */
+    --up-saffron-300: #f6c77d;
+    --up-saffron-100: #fdf0db;
+
+    --up-clay-600:  #b23a2b;     /* الأخطاء والحذف */
+    --up-clay-100:  #fbe7e3;
+    --up-sky-600:   #2a6390;     /* معلومات */
+    --up-sky-100:   #e2eef7;
+
+    /* ---------- المحايدة ---------- */
+    --up-ink:       #16221b;     /* النص الأساسي */
+    --up-ink-soft:  #4b5a51;     /* نص ثانوي */
+    --up-ink-faint: #7c8a81;     /* تلميحات */
+    --up-line:      #dfe6e1;     /* الحدود */
+    --up-line-soft: #edf1ee;
+    --up-surface:   #ffffff;     /* البطاقات */
+    --up-paper:     #f4f6f3;     /* خلفية الصفحة */
+
+    /* ---------- المستويات (Bronze / Silver / Gold) ---------- */
+    --up-bronze: #b0703c;
+    --up-silver: #8a979e;
+    --up-gold:   #d4a017;
+
+    /* ---------- الخطوط ---------- */
+    --up-font: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --up-text-xs:  .75rem;
+    --up-text-sm:  .875rem;
+    --up-text-md:  1rem;
+    --up-text-lg:  1.25rem;
+    --up-text-xl:  1.625rem;
+    --up-text-2xl: 2.25rem;
+    --up-text-3xl: clamp(2.25rem, 4.5vw, 3.5rem);
+    --up-leading:  1.7;
+    --up-leading-tight: 1.25;
+
+    /* ---------- المسافات (مضاعفات 4px) ---------- */
+    --up-space-1: .25rem;
+    --up-space-2: .5rem;
+    --up-space-3: .75rem;
+    --up-space-4: 1rem;
+    --up-space-5: 1.5rem;
+    --up-space-6: 2rem;
+    --up-space-7: 3rem;
+    --up-space-8: 4.5rem;
+
+    /* ---------- الزوايا والظلال ---------- */
+    --up-radius-sm: 8px;
+    --up-radius:    14px;
+    --up-radius-lg: 22px;
+    --up-shadow-sm: 0 1px 2px rgba(15, 28, 21, .06);
+    --up-shadow:    0 6px 20px -8px rgba(15, 28, 21, .18), 0 1px 3px rgba(15, 28, 21, .06);
+    --up-shadow-lg: 0 24px 48px -18px rgba(15, 28, 21, .35);
+    --up-focus-ring: 0 0 0 3px rgba(235, 154, 44, .45);
+
+    /* ---------- الحركة ---------- */
+    --up-ease: cubic-bezier(.2, .7, .2, 1);
+    --up-fast: 160ms;
+
+    /* ---------- أبعاد التخطيط ---------- */
+    --up-sidebar: 264px;
+    --up-topbar:  68px;
+    --up-container: 1180px;
+
+    /* ---------- ربط ألوان Bootstrap بهويتنا ---------- */
+    --bs-primary: var(--up-olive-700);
+    --bs-primary-rgb: 40, 80, 57;
+    --bs-link-color: var(--up-olive-700);
+    --bs-link-hover-color: var(--up-olive-900);
+    --bs-body-font-family: var(--up-font);
+    --bs-body-color: var(--up-ink);
+    --bs-body-bg: var(--up-paper);
+    --bs-border-color: var(--up-line);
+    --bs-border-radius: var(--up-radius-sm);
+    --bs-success-rgb: 51, 101, 72;
+    --bs-danger-rgb: 178, 58, 43;
+    --bs-warning-rgb: 235, 154, 44;
+}

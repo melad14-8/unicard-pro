@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- UniCard Pro – Computer Graphics (410448) – demos/canvas-charts.html
+     رسوم بيانية مرسومة يدوياً على Canvas (Lecture: JavaScript Computer Graphics – Canvas) -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+    <title>رسوم Canvas · UniCard Pro</title>
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="index.html">كل العروض</a><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>رسوم بيانية على Canvas</h1>
+    <p class="demo-lead">بدون مكتبات رسوم: <code>fillRect</code> و <code>arc</code> و <code>lineTo</code> و <code>fillText</code>، والحركة بـ <code>requestAnimationFrame</code> مع دالة تسهيل (easing). نفس الملف يرسم لوحات التحكم في الموقع.</p>
+    <div class="row g-3">
+        <div class="col-lg-6"><div class="up-panel"><div class="up-panel__body"><h2 class="h6">أعمدة أفقية</h2><canvas id="c1"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="up-panel"><div class="up-panel__body"><h2 class="h6">دائرة مجوفة (Donut)</h2><canvas id="c2"></canvas></div></div></div>
+        <div class="col-12"><div class="up-panel"><div class="up-panel__body"><h2 class="h6">خط زمني</h2><canvas id="c3"></canvas></div></div></div>
+    </div>
+    <button class="btn btn-primary mt-3" id="rnd"><i class="bi bi-shuffle"></i>بيانات عشوائية</button>
+</main>
+<script src="../charts/canvas-charts.js"></script>
+<script>
+const cats = ['مطاعم ومقاهي', 'مكتبات', 'رياضة', 'طباعة', 'إلكترونيات'];
+const days = Array.from({ length: 14 }, (_, i) => (i + 1) + '/12');
+const rnd = (n, m) => Array.from({ length: n }, () => Math.round(Math.random() * m));
+function drawAll() {
+    UCCharts.bar(document.getElementById('c1'), cats, rnd(5, 20));
+    UCCharts.donut(document.getElementById('c2'), cats, rnd(5, 10).map((v) => v + 1));
+    UCCharts.line(document.getElementById('c3'), days, rnd(14, 9));
+}
+document.getElementById('rnd').onclick = drawAll;
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(drawAll);
+</script>
+</body>
+</html>

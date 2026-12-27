@@ -1,0 +1,27 @@
+/* =====================================================================
+   UniCard Pro – Computer Graphics (410448)
+   image-processing/photo-editor.css – تنسيق محرر الصور
+   ===================================================================== */
+
+.ucpe__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 1fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 900px) { .ucpe__grid { grid-template-columns: 1fr; } }
+
+/* خلفية مربعات (Checkerboard) تُظهر حدود الصورة */
+.ucpe__canvas-wrap { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: repeating-conic-gradient(#edf1ee 0 25%, #fff 0 50%) 50% / 24px 24px; border: 1px solid #dfe6e1; }
+.ucpe__canvas { display: block; width: 100%; height: 100%; }
+.ucpe__drop { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; cursor: pointer; background: rgba(244, 246, 243, .94); color: #4b5a51; text-align: center; padding: 1rem; transition: background .15s; }
+.ucpe__drop:hover { background: rgba(227, 238, 230, .96); }
+.ucpe__drop i { font-size: 2.6rem; color: #4a8263; }
+.ucpe__drop span { font-size: .8rem; color: #7c8a81; }
+.ucpe.has-image .ucpe__drop { display: none; }
+
+.ucpe__tools { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.ucpe__filters { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ucpe__filters .up-chip { padding: .3rem .7rem; font-size: .8rem; }
+.ucpe__extra { margin-top: .75rem; }
+[dir=rtl] .ucpe__info { text-align: right; }
+.ucpe__info { min-height: 1.4em; margin: .6rem 0 0; font-variant-numeric: tabular-nums; }
+.ucpe__hist { direction: ltr; width: 100%; height: 80px; border-radius: 10px; background: #f1f6f2; }
+.ucpe output { font-variant-numeric: tabular-nums; color: #7c8a81; font-weight: 500; }
+.ucpe .form-range::-webkit-slider-thumb { background: #285039; }
+.ucpe .form-range::-moz-range-thumb { background: #285039; }

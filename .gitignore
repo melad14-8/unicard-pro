@@ -1,0 +1,16 @@
+# Runtime data
+Database-Programming-410426/logs/*
+!Database-Programming-410426/logs/.gitkeep
+Web-Programming-410432/storage/logs/*
+!Web-Programming-410432/storage/logs/.gitkeep
+Web-Programming-410432/uploads/photos/*
+!Web-Programming-410432/uploads/photos/.gitkeep
+*.log
+*.bak
+*.mdf
+*.ldf
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

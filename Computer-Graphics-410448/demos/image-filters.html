@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- UniCard Pro – Computer Graphics (410448) – demos/image-filters.html
+     عرض مستقل لمحرر الصور: نفس الملفات المستخدمة في صفحة الملف الشخصي بالموقع -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+    <link rel="stylesheet" href="../image-processing/photo-editor.css">
+    <title>معالجة الصور · UniCard Pro</title>
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="index.html">كل العروض</a><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>معالجة الصور (Digital Image Processing)</h1>
+    <p class="demo-lead">الصورة شبكة بكسلات، وكل بكسل أربع قيم RGBA. نقرأها بـ <code>getImageData</code>، نعدّلها بالحلقات، ثم نكتبها بـ <code>putImageData</code>. جرّب صورتك أو استخدم الصورة التجريبية.</p>
+    <div class="demo-concepts"><span>Point operations</span><span>Convolution 3×3</span><span>Sobel edges</span><span>Otsu segmentation</span><span>Histogram</span><span>Canvas transforms</span><span>Face detection crop</span></div>
+    <div class="up-panel"><div class="up-panel__body"><div id="editor"></div></div></div>
+    <p class="demo-note mt-3">زر "حفظ" هنا ينزّل الصورة كملف. داخل الموقع نفس الزر يرفعها للسيرفر كصورة البطاقة.</p>
+</main>
+<script src="../image-processing/filters.js"></script>
+<script src="../libs/face-api.js"></script>
+<script src="../face-recognition/face-engine.js"></script>
+<script src="../image-processing/photo-editor.js"></script>
+<script>
+// صورة تجريبية مرسومة بالكود (بدون ملفات صور): خلفية متدرجة + أشكال
+const c = document.createElement('canvas'); c.width = 640; c.height = 640;
+const x = c.getContext('2d');
+const g = x.createLinearGradient(0, 0, 640, 640); g.addColorStop(0, '#2a6390'); g.addColorStop(1, '#eb9a2c');
+x.fillStyle = g; x.fillRect(0, 0, 640, 640);
+for (let i = 0; i < 40; i++) { x.fillStyle = 'hsla(' + (i * 37 % 360) + ',70%,60%,.35)'; x.beginPath(); x.arc(Math.random() * 640, Math.random() * 640, 20 + Math.random() * 60, 0, 7); x.fill(); }
+x.fillStyle = '#17291f'; x.font = 'bold 120px sans-serif'; x.textAlign = 'center'; x.fillText('UC', 320, 360);
+UCPhotoEditor.mount(document.getElementById('editor'), {
+    size: 480, initialUrl: c.toDataURL(), modelsUrl: '../face-recognition/models',
+    labels: { save: 'تنزيل الصورة', choose: 'اختر صورة', change: 'تغيير', autoCrop: 'قص تلقائي حول الوجه', compare: 'اضغط مطولاً للمقارنة',
+              brightness: 'السطوع', contrast: 'التباين', filters: 'الفلاتر', histogram: 'المدرج التكراري', reset: 'إعادة', threshold: 'العتبة', strength: 'القوة' },
+    onSave: async (blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'edited.jpg'; a.click(); },
+});
+</script>
+</body>
+</html>

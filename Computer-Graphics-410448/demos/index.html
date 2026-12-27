@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- =====================================================================
+     UniCard Pro – Computer Graphics (410448)
+     demos/index.html – صفحة العروض المستقلة لمادة الرسم بالحاسوب
+     كل ميزة رسومية في المشروع لها صفحة تجريبية مستقلة هنا (للشرح في المناقشة).
+     ===================================================================== -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الرسم بالحاسوب – عروض المشروع · UniCard Pro</title>
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>ميزات الرسم بالحاسوب في UniCard Pro</h1>
+    <p class="demo-lead">هذه الصفحات تعرض كل ميزة رسومية لوحدها بدون تسجيل دخول. نفس الكود (من نفس الملفات) يعمل داخل الموقع.</p>
+    <div class="demo-grid">
+        <a class="demo-tile" href="image-filters.html"><i class="bi bi-sliders"></i><h2>معالجة الصور</h2><p>فلاتر على مستوى البكسل، Kernels، كشف الحواف Sobel، التقسيم بعتبة Otsu، والمدرج التكراري.</p><small>image-processing/filters.js</small></a>
+        <a class="demo-tile" href="face-lab.html"><i class="bi bi-person-bounding-box"></i><h2>التعرّف على الوجه</h2><p>جمع العينات، المعالجة المسبقة، التدريب، الاختبار Leave-one-out، ثم التحقق المباشر.</p><small>face-recognition/</small></a>
+        <a class="demo-tile" href="transformations-2d.html"><i class="bi bi-bounding-box-circles"></i><h2>التحويلات ثنائية الأبعاد</h2><p>إزاحة، دوران، تكبير، إمالة بمصفوفات 3×3 وإحداثيات متجانسة، مع عرض المصفوفة الناتجة.</p><small>transformations/matrix2d.js</small></a>
+        <a class="demo-tile" href="svg-card.html"><i class="bi bi-person-vcard"></i><h2>بطاقة SVG متحركة</h2><p>نقشة أمان رياضية (Guilloché) بالمصفوفات، رسم الخطوط تدريجياً، Timeline و stagger بـ Anime.js.</p><small>animations/</small></a>
+        <a class="demo-tile" href="canvas-charts.html"><i class="bi bi-bar-chart"></i><h2>رسوم بيانية على Canvas</h2><p>أعمدة ودائرة وخط زمني مرسومة يدوياً مع requestAnimationFrame ودعم الشاشات عالية الدقة.</p><small>charts/canvas-charts.js</small></a>
+    </div>
+</main>
+</body>
+</html>

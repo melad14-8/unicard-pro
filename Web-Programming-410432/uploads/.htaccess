@@ -1,0 +1,5 @@
+# الصور فقط – لا يُسمح بتشغيل أي ملف PHP داخل مجلد الرفع
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php\d)$">
+    Require all denied
+</FilesMatch>

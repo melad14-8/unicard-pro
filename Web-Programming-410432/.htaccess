@@ -1,0 +1,8 @@
+# UniCard Pro – حماية المجلدات الداخلية من الوصول المباشر بالمتصفح
+Options -Indexes
+RedirectMatch 403 ^.*/(app|storage)/
+<FilesMatch "\.(sql|bat|log|md)$">
+    Require all denied
+</FilesMatch>
+ErrorDocument 404 /UniCardPro/Web-Programming-410432/error.php?code=404
+ErrorDocument 403 /UniCardPro/Web-Programming-410432/error.php?code=403

@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- UniCard Pro – Computer Graphics (410448) – demos/svg-card.html
+     البطاقة SVG + نقشة Guilloché + حركة Anime.js (Lectures 03 SVG + 06 Anime.js) -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+    <link rel="stylesheet" href="../animations/membership-card.css">
+    <title>بطاقة SVG متحركة · UniCard Pro</title>
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="index.html">كل العروض</a><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>بطاقة SVG متحركة</h1>
+    <p class="demo-lead">كل خط في البطاقة مسار SVG محسوب بالرياضيات: منحنى أساسي <code>r(t) = R + A·sin(k·t)</code> يُنسخ عدة مرات بمصفوفة دوران وتكبير. الحركة: رسم الخطوط تدريجياً مع <code>stagger</code> داخل <code>timeline</code>، والقلب بـ <code>rotateY</code>.</p>
+    <div class="demo-concepts"><span>SVG paths</span><span>Parametric curves</span><span>Rotation matrix</span><span>linearGradient / clipPath</span><span>QR code as rects</span><span>Anime.js timeline</span><span>stagger</span><span>CSS 3D flip</span></div>
+    <div class="demo-split">
+        <div><div id="card"></div><p class="demo-note mt-2">اضغط على البطاقة لقلبها. حرّك الماوس فوقها للإمالة.</p></div>
+        <div class="up-panel"><div class="up-panel__body">
+            <h2 class="h6">مولّد النقشة (Rosette)</h2>
+            <label class="form-label">عدد البتلات k <output id="o-lobes">12</output></label><input class="form-range" type="range" id="lobes" min="3" max="24" value="12">
+            <label class="form-label">عدد النسخ (copies) <output id="o-copies">14</output></label><input class="form-range" type="range" id="copies" min="1" max="30" value="14">
+            <label class="form-label">عمق التموج A <output id="o-amp">14</output></label><input class="form-range" type="range" id="amp" min="0" max="40" value="14">
+            <svg id="rosette" viewBox="0 0 300 300" style="width:100%;background:#17291f;border-radius:14px"></svg>
+            <div class="d-flex gap-2 mt-3"><button class="btn btn-primary" id="replay"><i class="bi bi-arrow-repeat"></i>إعادة الحركة</button><select class="form-select w-auto" id="level"><option>Bronze</option><option selected>Silver</option><option>Gold</option></select></div>
+        </div></div>
+    </div>
+</main>
+<script src="../transformations/matrix2d.js"></script>
+<script src="../animations/patterns.js"></script>
+<script src="../libs/qrcode.js"></script>
+<script src="../libs/anime.umd.min.js"></script>
+<script src="../animations/membership-card.js"></script>
+<script>
+const el = document.getElementById('card');
+function mountCard() {
+    const level = document.getElementById('level').value;
+    UCCard.mount(el, { name: 'Sara Khalil', university: 'Palestine Ahliya University', major: 'Computer Systems Eng.',
+        membership: 'UC-2026-0001', level, points: { Bronze: 70, Silver: 175, Gold: 320 }[level], initials: 'SK' });
+}
+function drawRosette() {
+    const svg = document.getElementById('rosette'); svg.innerHTML = '';
+    const v = (id) => +document.getElementById(id).value;
+    ['lobes', 'copies', 'amp'].forEach((id) => { document.getElementById('o-' + id).textContent = v(id); });
+    const g = UCPatterns.drawPaths(svg, UCPatterns.rosette({ cx: 150, cy: 150, radius: 100, amp: v('amp'), lobes: v('lobes'), copies: v('copies'), shrink: 0.025 }),
+        { stroke: '#eb9a2c', 'stroke-width': '1', 'stroke-opacity': '.7' });
+    anime.animate(anime.svg.createDrawable(g.querySelectorAll('path')), { draw: ['0 0', '0 1'], duration: 900, delay: anime.stagger(30), ease: 'inOutSine' });
+}
+['lobes', 'copies', 'amp'].forEach((id) => document.getElementById(id).addEventListener('input', drawRosette));
+document.getElementById('replay').onclick = mountCard;
+document.getElementById('level').onchange = mountCard;
+mountCard(); drawRosette();
+</script>
+</body>
+</html>

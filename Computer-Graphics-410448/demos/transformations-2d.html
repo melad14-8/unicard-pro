@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- UniCard Pro – Computer Graphics (410448) – demos/transformations-2d.html
+     التحويلات ثنائية الأبعاد بالمصفوفات (Lecture 04) – تفاعلي على Canvas -->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="../../Web-Programming-410432/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo.css">
+    <title>التحويلات ثنائية الأبعاد · UniCard Pro</title>
+</head>
+<body>
+<header class="demo-top"><strong>Computer Graphics 410448</strong><span class="spacer"></span><a href="index.html">كل العروض</a><a href="../../Web-Programming-410432/">الموقع ←</a></header>
+<main class="demo-wrap">
+    <h1>التحويلات ثنائية الأبعاد (2D Transformations)</h1>
+    <p class="demo-lead">كل تحويل مصفوفة 3×3 بإحداثيات متجانسة. نضرب المصفوفات بالترتيب ثم نطبّق الناتج على كل نقطة: <code>[x', y', 1] = M · [x, y, 1]</code>. الشكل الرمادي هو الأصل، والأخضر بعد التحويل.</p>
+    <div class="demo-split">
+        <canvas class="demo-canvas" id="stage" width="720" height="480"></canvas>
+        <div class="up-panel"><div class="up-panel__body">
+            <label class="form-label">الإزاحة tx <output id="o-tx">0</output></label><input class="form-range" type="range" id="tx" min="-250" max="250" value="0">
+            <label class="form-label">الإزاحة ty <output id="o-ty">0</output></label><input class="form-range" type="range" id="ty" min="-180" max="180" value="0">
+            <label class="form-label">الدوران θ° <output id="o-rot">0</output></label><input class="form-range" type="range" id="rot" min="-180" max="180" value="0">
+            <label class="form-label">التكبير s <output id="o-sc">1</output></label><input class="form-range" type="range" id="sc" min="0.2" max="2.5" step="0.05" value="1">
+            <label class="form-label">الإمالة shx <output id="o-sh">0</output></label><input class="form-range" type="range" id="sh" min="-1" max="1" step="0.05" value="0">
+            <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" id="mirror"><label class="form-check-label" for="mirror">انعكاس حول المحور x</label></div>
+            <p class="form-label mt-3 mb-1">المصفوفة الناتجة M</p>
+            <pre class="matrix" id="matrix"></pre>
+            <p class="demo-note" id="order" dir="ltr" style="text-align:right"></p>
+            <div class="d-flex gap-2"><button class="btn btn-primary" id="animate"><i class="bi bi-play-fill"></i>حركة بـ Anime.js</button><button class="btn btn-ghost" id="reset">إعادة</button></div>
+        </div></div>
+    </div>
+</main>
+<script src="../transformations/matrix2d.js"></script>
+<script src="../libs/anime.umd.min.js"></script>
+<script>
+const D = UC2D, cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height, O = [W / 2, H / 2];                 // نقطة الأصل في منتصف اللوحة
+// الشكل: بيت بسيط (مضلع) حول الأصل
+const shape = [[-60, -40], [60, -40], [60, 20], [0, 70], [-60, 20]];
+const ids = ['tx', 'ty', 'rot', 'sc', 'sh'], outs = { tx: 'o-tx', ty: 'o-ty', rot: 'o-rot', sc: 'o-sc', sh: 'o-sh' };
+const p = { tx: 0, ty: 0, rot: 0, sc: 1, sh: 0 };
+
+function matrix() {
+    // الترتيب: M = T · R · Sh · S · (Reflect)  → يطبق من اليمين لليسار
+    const parts = [D.translate(p.tx, p.ty), D.rotate(D.deg(p.rot)), D.shear(p.sh), D.scale(p.sc)];
+    if (document.getElementById('mirror').checked) parts.push(D.reflect('x'));
+    return D.compose(...parts);
+}
+function toScreen([x, y]) { return [O[0] + x, O[1] - y]; }      // y للأعلى كما في الرياضيات
+function poly(pts, fill, stroke) {
+    ctx.beginPath(); pts.map(toScreen).forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();
+    ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke();
+}
+function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // الشبكة والمحاور
+    ctx.strokeStyle = '#edf1ee'; ctx.lineWidth = 1;
+    for (let x = O[0] % 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = O[1] % 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    ctx.strokeStyle = '#9cc2a9'; ctx.beginPath(); ctx.moveTo(0, O[1]); ctx.lineTo(W, O[1]); ctx.moveTo(O[0], 0); ctx.lineTo(O[0], H); ctx.stroke();
+    const M = matrix();
+    poly(shape, 'rgba(124,138,129,.15)', '#b5c0b9');                        // الأصل
+    const moved = D.applyAll(M, shape);
+    poly(moved, 'rgba(40,80,57,.25)', '#285039');                           // بعد التحويل
+    // نقاط الرؤوس
+    moved.map(toScreen).forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fillStyle = '#eb9a2c'; ctx.fill(); });
+    document.getElementById('matrix').textContent = D.format(M, 2);
+    const f = (n, d = 0) => (+n).toFixed(d);
+    document.getElementById('order').textContent = 'M = T(' + f(p.tx) + ', ' + f(p.ty) + ') · R(' + f(p.rot) + '°) · Sh(' + f(p.sh, 2) + ') · S(' + f(p.sc, 2) + ')';
+}
+ids.forEach((id) => document.getElementById(id).addEventListener('input', (e) => { p[id] = +e.target.value; document.getElementById(outs[id]).textContent = e.target.value; draw(); }));
+['mirror'].forEach((id) => document.getElementById(id).addEventListener('change', draw));
+function sync() { ids.forEach((id) => { document.getElementById(id).value = p[id]; document.getElementById(outs[id]).textContent = (+p[id]).toFixed(id === 'sc' || id === 'sh' ? 2 : 0); }); draw(); }
+document.getElementById('reset').onclick = () => { Object.assign(p, { tx: 0, ty: 0, rot: 0, sc: 1, sh: 0 }); sync(); };
+// Anime.js يحرك أرقام الكائن p، ونحن نعيد الرسم في كل تحديث (Anime.js + Canvas)
+document.getElementById('animate').onclick = () => {
+    anime.createTimeline({ defaults: { duration: 900, ease: 'inOutQuad' }, onUpdate: sync })
+        .add(p, { tx: 180, ty: 60 })
+        .add(p, { rot: 135 })
+        .add(p, { sc: 1.8, sh: 0.4 })
+        .add(p, { tx: 0, ty: 0, rot: 0, sc: 1, sh: 0, duration: 1200, ease: 'outElastic(1, .6)' });
+};
+draw();
+</script>
+</body>
+</html>
